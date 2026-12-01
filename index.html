@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>多年期複利與獲利提領動態試算表（截斷常態分佈＋虧損下限版）</title>
+    <title>多年期複利與獲利提領動態試算表（平移對數常態＋MDD地板版）</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js CDN -->
@@ -48,7 +48,7 @@
                 </div>
                 <div>
                     <h1 id="headerTitle" class="font-black text-lg leading-tight tracking-wide">20年複利與獲利提領試算表</h1>
-                    <p id="headerSubtitle" class="text-xs text-emerald-400 font-medium">截斷常態分佈 Truncated Normal (Mean 122% / Std 93% / 虧損下限 -99%)</p>
+                    <p id="headerSubtitle" class="text-xs text-emerald-400 font-medium">平移對數常態分佈 Shifted Log-Normal (Mean 122% / Std 93% / 平移地板 -99%)</p>
                 </div>
             </div>
             
@@ -56,7 +56,7 @@
                 <!-- Mode Toggle -->
                 <div class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex items-center text-xs">
                     <button id="modeMonteCarloBtn" onclick="setMode('monteCarlo')" class="px-3 py-1.5 rounded-lg font-semibold transition-all bg-emerald-500 text-white shadow">
-                        🎲 截斷常態隨機
+                        🎲 平移對數隨機
                     </button>
                     <button id="modeFixedBtn" onclick="setMode('fixed')" class="px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-400 hover:text-white">
                         📐 固定年報酬率
@@ -73,7 +73,7 @@
         <div id="modeBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-2xl text-sm flex items-center justify-between shadow-sm">
             <div class="flex items-center space-x-2">
                 <i data-lucide="info" class="w-5 h-5 text-amber-600 flex-shrink-0"></i>
-                <span>目前模式為<strong>「固定年化報酬率 (標準差 0%)」</strong>。切換回「截斷常態隨機」可模擬市場波動與極端下行壓力測試。</span>
+                <span>目前模式為<strong>「固定年化報酬率 (標準差 0%)」</strong>。切換回「平移對數隨機」可模擬右偏策略與平移地板下的自然波動分佈。</span>
             </div>
             <button onclick="setMode('monteCarlo')" class="text-xs bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg font-bold transition">切換隨機模式</button>
         </div>
@@ -86,7 +86,7 @@
                         <i data-lucide="sliders" class="w-5 h-5 text-emerald-600"></i>
                         <span>核心參數與批次模擬設定</span>
                     </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">採用截斷常態分佈模型：保留保守安全邊際與破歷史 MDD 壓力測試，並設定單年最大虧損下限</p>
+                    <p class="text-xs text-slate-500 mt-0.5">採用 Shifted Log-Normal 模型：以設定值作為漸近虧損地板，保留右偏複利與真實算術均值</p>
                 </div>
 
                 <!-- Batch Execution Actions -->
@@ -131,7 +131,7 @@
                     <div class="flex justify-between items-center text-sm font-bold text-slate-700">
                         <label for="meanReturn" class="flex items-center space-x-1">
                             <span>算術年化報酬 Mean (%)</span>
-                            <i data-lucide="help-circle" class="w-4 h-4 text-slate-400 cursor-pointer" title="在常態分佈下，Mean 122% 搭配 StdDev 93% 扣除波動拖累後，幾何複合報酬約為 79% CAGR（偏保守安全邊際）"></i>
+                            <i data-lucide="help-circle" class="w-4 h-4 text-slate-400 cursor-pointer" title="在平移對數常態下，Mean 122% 搭配 StdDev 93% 與 -99% 平移地板，幾何複合報酬約為 99% CAGR"></i>
                         </label>
                         <input type="number" id="meanReturnNum" min="10" max="250" value="122" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('meanReturn', this.value)">
                     </div>
@@ -162,19 +162,19 @@
                     </div>
                 </div>
 
-                <!-- 4. 單年最大虧損下限 (預設 -99%) -->
+                <!-- 4. MDD / 平移虧損地板下限 (預設 -99%) -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm font-bold text-slate-700">
                         <label for="mddFloor" class="flex items-center space-x-1">
-                            <span>單年虧損截斷下限 (%)</span>
-                            <i data-lucide="shield-check" class="w-4 h-4 text-rose-500 cursor-pointer" title="常態抽樣低於此數值時自動截斷，避免出現超過 -100% 破產的假數據"></i>
+                            <span>MDD 平移地板下限 (%)</span>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-rose-500 cursor-pointer" title="設定平移對數常態分佈的左側漸近地板 (-s)，單年虧損趨近但不會低於此數值"></i>
                         </label>
                         <input type="number" id="mddFloorNum" min="-99" max="-10" value="-99" class="w-24 text-right px-2.5 py-1 border border-rose-300 bg-rose-50/40 rounded-lg focus:ring-2 focus:ring-rose-500 focus:outline-none text-rose-700 font-extrabold" onchange="updateMddParam(this.value)">
                     </div>
                     <input type="range" id="mddFloor" min="-99" max="-10" step="1" value="-99" class="w-full accent-rose-600 cursor-pointer" oninput="updateMddParam(this.value)">
                     <div class="flex flex-wrap gap-1.5 pt-1">
                         <button type="button" data-mdd="-35" onclick="updateMddParam(-35)" class="mdd-quick-btn px-2 py-0.5 text-xs bg-slate-100 hover:bg-rose-50 text-slate-600 rounded-md border">-35%</button>
-                        <button type="button" data-mdd="-50" onclick="updateMddParam(-50)" class="mdd-quick-btn px-2 py-0.5 text-xs bg-slate-100 hover:bg-rose-50 text-slate-600 rounded-md border">-50%</button>
+                        <button type="button" data-mdd="-53" onclick="updateMddParam(-53)" class="mdd-quick-btn px-2 py-0.5 text-xs bg-slate-100 hover:bg-rose-50 text-slate-600 rounded-md border">-53%</button>
                         <button type="button" data-mdd="-85" onclick="updateMddParam(-85)" class="mdd-quick-btn px-2 py-0.5 text-xs bg-slate-100 hover:bg-rose-50 text-slate-600 rounded-md border">-85%</button>
                         <button type="button" data-mdd="-99" onclick="updateMddParam(-99)" class="mdd-quick-btn px-2 py-0.5 text-xs bg-rose-100 text-rose-800 font-bold rounded-md border border-rose-300">-99% 預設</button>
                     </div>
@@ -268,9 +268,9 @@
                 <div>
                     <h2 class="text-lg font-black text-slate-900 flex items-center space-x-2">
                         <i data-lucide="pie-chart" class="w-5 h-5 text-indigo-600"></i>
-                        <span>📊 多批次截斷常態統計綜合報告</span>
+                        <span>📊 多批次平移對數常態統計綜合報告</span>
                     </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">橫跨多組隨機路徑統計，呈現保守分位數分佈（已套用左側單年虧損截斷保護）</p>
+                    <p class="text-xs text-slate-500 mt-0.5">橫跨多組右偏隨機路徑統計，呈現真實分位數分佈（以設定值作為左側漸近地板）</p>
                 </div>
 
                 <button onclick="exportBatchReportCSV()" class="flex items-center space-x-1.5 text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3.5 py-2 rounded-xl font-bold transition">
@@ -318,7 +318,7 @@
                     <div>
                         <div class="text-xs text-slate-500 font-bold uppercase">全樣本最慘單年報酬紀錄</div>
                         <div id="riskWorstSingleReturn" class="text-xl font-black text-rose-600 mt-0.5">0.0%</div>
-                        <div id="riskMddFloorNote" class="text-[11px] text-slate-400">受限於設定之 -99.0% 截斷下限</div>
+                        <div id="riskMddFloorNote" class="text-[11px] text-slate-400">漸近地板下限：-99.0%</div>
                     </div>
                 </div>
 
@@ -554,21 +554,35 @@
             runBatchSimulation();
         };
 
-        // Truncated Normal Distribution Generator
-        // Uses Box-Muller Z ~ N(0, 1) and truncates left tail at mddFloorPct (default -99%)
-        function generateTruncatedNormal(meanPct, stdDevPct, mddFloorPct) {
+        // Shifted Log-Normal Distribution Generator
+        // R = Y - s, where Y ~ LogNormal(muLn, sigmaLn) has E[Y] = mu + s and Var[Y] = sigma^2
+        // Uses -s (e.g. -0.99) as a smooth asymptotic lower bound without clipping spikes
+        function generateShiftedLogNormal(meanPct, stdDevPct, mddFloorPct) {
             if (stdDevPct <= 0) return meanPct;
 
+            const mu = meanPct / 100;
+            const sigma = stdDevPct / 100;
+            const floorVal = isNaN(mddFloorPct) ? -99 : mddFloorPct;
+            const s = Math.max(0.05, Math.min(0.99, Math.abs(floorVal) / 100));
+
+            const meanY = Math.max(0.01, mu + s);
+            const varY = sigma * sigma;
+
+            const sigmaLnSq = Math.log(1 + varY / (meanY * meanY));
+            const sigmaLn = Math.sqrt(sigmaLnSq);
+            const muLn = Math.log(meanY) - 0.5 * sigmaLnSq;
+
+            // Box-Muller Standard Normal Z ~ N(0, 1)
             let u1 = Math.random();
             let u2 = Math.random();
             while (u1 === 0) u1 = Math.random();
             while (u2 === 0) u2 = Math.random();
-
             const z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
-            const returnRate = (meanPct / 100) + (stdDevPct / 100) * z0;
 
-            const floorBound = Math.max(-0.99, Math.min(-0.10, (mddFloorPct ?? -99) / 100));
-            return Math.max(floorBound, returnRate) * 100;
+            const y = Math.exp(muLn + sigmaLn * z0);
+            const r = y - s;
+
+            return r * 100;
         }
 
         // Simulate One Single Path (N Years)
@@ -600,7 +614,7 @@
 
             for (let year = 1; year <= simYears; year++) {
                 const startBalance = currentPrincipal;
-                const rPct = (currentMode === 'fixed') ? mean : generateTruncatedNormal(mean, actualStdDev, mddFloor);
+                const rPct = (currentMode === 'fixed') ? mean : generateShiftedLogNormal(mean, actualStdDev, mddFloor);
                 const r = rPct / 100;
 
                 if (rPct < worstReturn) worstReturn = rPct;
@@ -703,10 +717,10 @@
 
             // Sync dynamic labels across UI
             document.getElementById('headerTitle').innerText = `${simYears}年複利與獲利提領試算表`;
-            document.getElementById('headerSubtitle').innerText = `截斷常態分佈 Truncated Normal (Mean ${mean}% / Std ${stdDev}% / 虧損下限 ${mddFloor}%)`;
+            document.getElementById('headerSubtitle').innerText = `平移對數常態分佈 Shifted Log-Normal (Mean ${mean}% / Std ${stdDev}% / 平移地板 ${mddFloor}%)`;
             document.getElementById('riskMedianCagrLabel').innerText = `總財富 ${simYears}年幾何中樞 (P50)`;
             document.getElementById('singleSectionTitle').innerText = `單一模擬路徑深度檢視與 ${simYears}年明細`;
-            document.getElementById('riskMddFloorNote').innerText = `受限於設定之 ${mddFloor.toFixed(1)}% 截斷下限`;
+            document.getElementById('riskMddFloorNote').innerText = `漸近地板下限：${mddFloor.toFixed(1)}%`;
 
             batchResults = [];
 
@@ -727,7 +741,7 @@
 
         function resimulateSingle() {
             runBatchSimulation();
-            showToast('🎲 成功完成全新截斷常態批次抽樣！');
+            showToast('🎲 成功完成全新平移對數常態批次抽樣！');
         }
 
         // Quantile / Percentile Helper
@@ -1095,7 +1109,7 @@
             runBatchSimulation();
         }
 
-        // Handle Loss Floor Input (auto-normalize to negative percentage between -99 and -10)
+        // Handle MDD Shift Floor Input (auto-normalize between -99 and -10)
         function updateMddParam(val) {
             val = parseFloat(val);
             if (isNaN(val)) return;
@@ -1103,7 +1117,6 @@
             document.getElementById('mddFloor').value = normalized;
             document.getElementById('mddFloorNum').value = normalized;
 
-            // Update active button styling
             document.querySelectorAll('.mdd-quick-btn').forEach(btn => {
                 const btnMdd = parseFloat(btn.getAttribute('data-mdd'));
                 if (btnMdd === normalized) {
@@ -1121,7 +1134,6 @@
             const y = Math.min(40, Math.max(5, parseInt(years) || 20));
             document.getElementById('simYearsNum').value = y;
 
-            // Update active button styling
             document.querySelectorAll('.quick-year-btn').forEach(btn => {
                 const btnYear = parseInt(btn.getAttribute('data-years'));
                 if (btnYear === y) {
@@ -1219,7 +1231,7 @@
             if (!batchResults || batchResults.length === 0) return;
 
             let csv = "\uFEFF";
-            csv += `截斷常態分佈多批次統計報告 (共 ${batchResults.length} 次模擬)\n`;
+            csv += `平移對數常態多批次統計報告 (共 ${batchResults.length} 次模擬)\n`;
             csv += "場次編號,期末帳戶結餘(萬),累計已提領(萬),總財富合計(萬),實質幾何CAGR(%),最慘單年報酬(%),達天花板年份,超越年薪年份,中途本金腰斬\n";
 
             batchResults.forEach(r => {
@@ -1230,7 +1242,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.setAttribute("href", url);
-            link.setAttribute("download", `截斷常態統計報告_${batchResults.length}次.csv`);
+            link.setAttribute("download", `平移對數常態統計報告_${batchResults.length}次.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
