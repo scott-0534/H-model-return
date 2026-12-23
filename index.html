@@ -115,13 +115,13 @@
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm font-bold text-slate-700">
                         <label for="initialPrincipal">起始本金 (萬元)</label>
-                        <input type="number" id="initialPrincipalNum" min="10" max="500" value="42" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('initialPrincipal', this.value)">
+                        <input type="number" id="initialPrincipalNum" min="10" max="500" value="40" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('initialPrincipal', this.value)">
                     </div>
-                    <input type="range" id="initialPrincipal" min="10" max="500" step="1" value="42" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('initialPrincipal', this.value)">
+                    <input type="range" id="initialPrincipal" min="10" max="500" step="1" value="40" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('initialPrincipal', this.value)">
                     <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button onclick="setQuickVal('initialPrincipal', 39)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">39萬</button>
-                        <button onclick="setQuickVal('initialPrincipal', 42)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">42萬 (3微台)</button>
-                        <button onclick="setQuickVal('initialPrincipal', 57)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">57萬 (4微台)</button>
+                        <button onclick="setQuickVal('initialPrincipal', 30)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">30萬</button>
+                        <button onclick="setQuickVal('initialPrincipal', 40)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">40萬</button>
+                        <button onclick="setQuickVal('initialPrincipal', 60)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">60萬</button>
                         <button onclick="setQuickVal('initialPrincipal', 100)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">100萬</button>
                     </div>
                 </div>
@@ -133,9 +133,9 @@
                             <span>算術年化報酬 Mean (%)</span>
                             <i data-lucide="help-circle" class="w-4 h-4 text-slate-400 cursor-pointer" title="在2.5槓桿平移對數常態下，Mean 96.29% 搭配 StdDev 69% 與 -99% 平移地板，幾何複合報酬約為 69.99% CAGR"></i>
                         </label>
-                        <input type="number" id="meanReturnNum" min="10" max="250" value="122" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('meanReturn', this.value)">
+                        <input type="number" id="meanReturnNum" min="10" max="250" value="96.29" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('meanReturn', this.value)">
                     </div>
-                    <input type="range" id="meanReturn" min="10" max="250" step="1" value="122" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('meanReturn', this.value)">
+                    <input type="range" id="meanReturn" min="10" max="250" step="1" value="96.29" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('meanReturn', this.value)">
                     <div class="flex flex-wrap gap-1.5 pt-1">
                         <button onclick="setQuickVal('meanReturn', 70.52)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">70.52%</button>
                         <button onclick="setQuickVal('meanReturn', 83.03)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">83.01%</button>
@@ -157,8 +157,8 @@
                     <div class="flex flex-wrap gap-1.5 pt-1">
                         <button onclick="setQuickVal('stdDev', 49)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">49%</button>
                         <button onclick="setQuickVal('stdDev', 59)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">59%</button>
-                        <button onclick="setQuickVal('stdDev', 69)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">69% (實測)</button>
-                        <button onclick="setQuickVal('stdDev', 81)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">81%</button>
+                        <button onclick="setQuickVal('stdDev', 69)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">69% (實測)</button>
+                        <button onclick="setQuickVal('stdDev', 81)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">81%</button>
                     </div>
                 </div>
 
