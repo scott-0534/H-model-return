@@ -131,16 +131,16 @@
                     <div class="flex justify-between items-center text-sm font-bold text-slate-700">
                         <label for="meanReturn" class="flex items-center space-x-1">
                             <span>算術年化報酬 Mean (%)</span>
-                            <i data-lucide="help-circle" class="w-4 h-4 text-slate-400 cursor-pointer" title="在平移對數常態下，Mean 122% 搭配 StdDev 93% 與 -99% 平移地板，幾何複合報酬約為 99% CAGR"></i>
+                            <i data-lucide="help-circle" class="w-4 h-4 text-slate-400 cursor-pointer" title="在2.5槓桿平移對數常態下，Mean 96.29% 搭配 StdDev 69% 與 -99% 平移地板，幾何複合報酬約為 69.99% CAGR"></i>
                         </label>
                         <input type="number" id="meanReturnNum" min="10" max="250" value="122" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('meanReturn', this.value)">
                     </div>
                     <input type="range" id="meanReturn" min="10" max="250" step="1" value="122" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('meanReturn', this.value)">
                     <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button onclick="setQuickVal('meanReturn', 80)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">80%</button>
-                        <button onclick="setQuickVal('meanReturn', 96)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">96%</button>
-                        <button onclick="setQuickVal('meanReturn', 122)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">122% (實測均值)</button>
-                        <button onclick="setQuickVal('meanReturn', 150)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">150%</button>
+                        <button onclick="setQuickVal('meanReturn', 70.52)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">70.52%</button>
+                        <button onclick="setQuickVal('meanReturn', 83.03)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">83.01%</button>
+                        <button onclick="setQuickVal('meanReturn', 96.29)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">96.29% (實測均值)</button>
+                        <button onclick="setQuickVal('meanReturn', 110.02)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">110.02%</button>
                     </div>
                 </div>
 
@@ -151,14 +151,14 @@
                             <span>年化標準差 StdDev (%)</span>
                             <span class="text-xs font-normal text-slate-400">(波動幅度)</span>
                         </label>
-                        <input type="number" id="stdDevNum" min="0" max="150" value="93" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('stdDev', this.value)">
+                        <input type="number" id="stdDevNum" min="0" max="150" value="69" class="w-24 text-right px-2.5 py-1 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-extrabold" onchange="updateParam('stdDev', this.value)">
                     </div>
-                    <input type="range" id="stdDev" min="0" max="150" step="1" value="93" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('stdDev', this.value)">
+                    <input type="range" id="stdDev" min="0" max="150" step="1" value="69" class="w-full accent-emerald-600 cursor-pointer" oninput="updateParam('stdDev', this.value)">
                     <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button onclick="setQuickVal('stdDev', 0)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">0% 固定</button>
-                        <button onclick="setQuickVal('stdDev', 60)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">60%</button>
-                        <button onclick="setQuickVal('stdDev', 80)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">80%</button>
-                        <button onclick="setQuickVal('stdDev', 93)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">93% (實測)</button>
+                        <button onclick="setQuickVal('stdDev', 49)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">49%</button>
+                        <button onclick="setQuickVal('stdDev', 59)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">59%</button>
+                        <button onclick="setQuickVal('stdDev', 69)" class="px-2 py-0.5 text-xs bg-slate-100 hover:bg-emerald-50 text-slate-600 rounded-md border">69% (實測)</button>
+                        <button onclick="setQuickVal('stdDev', 81)" class="px-2 py-0.5 text-xs bg-emerald-100 text-emerald-800 font-bold rounded-md border border-emerald-300">81%</button>
                     </div>
                 </div>
 
